@@ -1,0 +1,3149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Family of Faith Macedonia Church - Nkorkorri Narok Kenya. Senior Pastor: Pst Joseph Montoi. Watch live services, join our community, and grow in faith.">
+    <meta name="keywords" content="church, Family of Faith Macedonia, Nkorkorri, Narok, Kenya, Christian, worship, live stream, Pst Joseph Montoi">
+    <meta name="author" content="Family of Faith Macedonia Church">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://familyoffaithmacedonia.org/">
+    <meta property="og:title" content="Family of Faith Macedonia Church | Nkorkorri Narok Kenya">
+    <meta property="og:description" content="Join us for worship, fellowship, and spiritual growth. Watch live services online.">
+    <meta property="og:image" content="./images/church-logo.png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://familyoffaithmacedonia.org/">
+    <meta property="twitter:title" content="Family of Faith Macedonia Church">
+    <meta property="twitter:description" content="Join us for worship, fellowship, and spiritual growth.">
+    <meta property="twitter:image" content="./images/church-logo.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./images/favicon.png">
+    <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
+    
+    <title>Family of Faith Macedonia Church | Nkorkorri Narok Kenya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a4d2e;
+            --secondary: #2d7a4f;
+            --accent: #ffd700;
+            --text: #333;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            max-width: 200px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            transition: all 0.3s;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-text .main {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .logo-text .sub {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Fallback if no logo image */
+        .logo::before {
+            content: "✝";
+            font-size: 2rem;
+            display: none; /* Hidden when logo image is present */
+        }
+
+        .logo.has-img::before {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-auth {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--white);
+            background: transparent;
+            color: var(--white);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-auth:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-auth.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-auth.primary:hover {
+            background: var(--white);
+            border-color: var(--white);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--white);
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text);
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: var(--light);
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .form-tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .form-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Member Dashboard */
+        .dashboard {
+            display: none;
+            padding: 2rem;
+            background: var(--light);
+            min-height: 60vh;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .member-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .member-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .member-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .info-item label {
+            font-size: 0.9rem;
+            color: #666;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .member-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Departments Section */
+        .departments {
+            background: var(--light);
+        }
+
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .department-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .department-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .department-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .department-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .department-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .department-card p {
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .department-leader {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light);
+        }
+
+        .btn-join {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-join:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .btn-join:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Admin Database Dashboard */
+        .admin-dashboard {
+            display: none;
+            padding: 2rem;
+            background: var(--light);
+            min-height: 80vh;
+        }
+
+        .admin-dashboard.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--white);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .admin-tab.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .admin-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .admin-content {
+            display: none;
+        }
+
+        .admin-content.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .label {
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .data-table-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .data-table th {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table tr:hover {
+            background: var(--light);
+        }
+
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0 0.25rem;
+            transition: all 0.3s;
+        }
+
+        .btn-view {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-delete {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-export {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px var(--shadow);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .integrity-check {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .integrity-item {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .integrity-item.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .integrity-item.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .integrity-item.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .backup-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-label {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary);
+            color: var(--white);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .file-label:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Social Media & Livestreaming Section */
+        .social-media-section {
+            background: linear-gradient(135deg, #1a4d2e 0%, #2d7a4f 100%);
+            color: var(--white);
+        }
+
+        .livestream-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .livestream-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            background: #000;
+        }
+
+        .livestream-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .livestream-info {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .livestream-status {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: #ef4444;
+            color: var(--white);
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        .livestream-status.live {
+            background: #22c55e;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .social-platforms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-platform-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: transparent;
+            transition: all 0.3s;
+        }
+
+        .platform-facebook::before {
+            background: #1877F2;
+        }
+
+        .platform-instagram::before {
+            background: linear-gradient(90deg, #E4405F, #F77737, #FCAF45);
+        }
+
+        .platform-twitter::before {
+            background: #1DA1F2;
+        }
+
+        .platform-youtube::before {
+            background: #FF0000;
+        }
+
+        .platform-whatsapp::before {
+            background: #25D366;
+        }
+
+        .platform-email::before {
+            background: #EA4335;
+        }
+
+        .social-platform-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-platform-card:hover::before {
+            height: 100%;
+            opacity: 0.1;
+        }
+
+        .social-platform-icon {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            position: relative;
+            background: var(--white);
+        }
+
+        .social-platform-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* Platform-specific colors and logos */
+        .platform-facebook .social-platform-icon {
+            background: linear-gradient(135deg, #1877F2, #42A5F5);
+            color: var(--white);
+            font-size: 5rem;
+        }
+
+        .platform-instagram .social-platform-icon {
+            background: linear-gradient(135deg, #E4405F, #F77737, #FCAF45);
+            color: var(--white);
+            font-size: 5rem;
+        }
+
+        .platform-twitter .social-platform-icon {
+            background: linear-gradient(135deg, #1DA1F2, #0D8BD9);
+            color: var(--white);
+            font-size: 5rem;
+        }
+
+        .platform-youtube .social-platform-icon {
+            background: linear-gradient(135deg, #FF0000, #CC0000);
+            color: var(--white);
+            font-size: 5rem;
+        }
+
+        .platform-whatsapp .social-platform-icon {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: var(--white);
+            font-size: 5rem;
+        }
+
+        .platform-email .social-platform-icon {
+            background: linear-gradient(135deg, #EA4335, #C5221F);
+            color: var(--white);
+            font-size: 5rem;
+        }
+
+        .social-platform-card:hover .social-platform-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .social-platform-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-platform-card p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .social-link {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-feed {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .social-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-tab {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            color: var(--white);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .social-tab.active {
+            background: var(--accent);
+            color: var(--primary);
+            border-color: var(--accent);
+        }
+
+        .social-tab:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .social-feed-content {
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .embed-placeholder {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .embed-placeholder iframe {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 77, 46, 0.8), rgba(45, 122, 79, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a4d2e" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .about-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .service-card .time {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        /* Pastor Section */
+        .pastor {
+            background: var(--light);
+        }
+
+        .pastor-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .pastor-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px var(--shadow);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+            margin: 0 auto;
+        }
+
+        .pastor-info h3 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .pastor-info .title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item .icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .map-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d2e1a;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 2rem;
+            transition: all 0.3s;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .social-links a:hover {
+            color: var(--white);
+            transform: translateY(-5px) scale(1.2);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer social links with platform colors */
+        .social-links a[aria-label="Facebook"]:hover {
+            background: #1877F2;
+        }
+
+        .social-links a[aria-label="Twitter"]:hover {
+            background: #1DA1F2;
+        }
+
+        .social-links a[aria-label="Instagram"]:hover {
+            background: linear-gradient(135deg, #E4405F, #F77737);
+        }
+
+        .social-links a[aria-label="YouTube"]:hover {
+            background: #FF0000;
+        }
+
+        .social-links a[aria-label="WhatsApp"]:hover {
+            background: #25D366;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--primary);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+            }
+
+            .btn-auth {
+                width: 100%;
+                text-align: center;
+            }
+
+            .user-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px var(--shadow);
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#home" class="logo has-img">
+                <!-- Church Logo - Replace 'images/church-logo.png' with your actual logo path -->
+                <img src="images/church-logo.png" alt="Family of Faith Macedonia Church Logo" class="logo-img" onerror="this.style.display='none'; this.parentElement.classList.remove('has-img');">
+                <div class="logo-text">
+                    <span class="main">Family of Faith Macedonia</span>
+                    <span class="sub">Nkorkorri, Narok, Kenya</span>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pastor">Pastor</a></li>
+                <li><a href="#departments">Departments</a></li>
+                <li><a href="#livestream">Watch Live</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li id="authNav">
+                    <div class="auth-buttons">
+                        <a href="#" class="btn-auth" id="loginBtn">Login</a>
+                        <a href="#" class="btn-auth primary" id="registerBtn">Register</a>
+                    </div>
+                </li>
+                <li id="userNav" style="display: none;">
+                    <div class="user-menu">
+                        <span class="user-name" id="userNameDisplay"></span>
+                        <a href="#" class="btn-auth" id="dashboardBtn">Dashboard</a>
+                        <a href="#" class="btn-auth" id="adminBtn" style="background: var(--accent); color: var(--primary); border-color: var(--accent);">🔧 Admin</a>
+                        <a href="#" class="btn-auth" id="logoutBtn">Logout</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>FAMILY OF FAITH MACEDONIA</h1>
+            <p>Welcome to Our Church Family</p>
+            <p class="subtitle">Nkorkorri, Narok, Kenya</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <div class="about-card">
+                <div class="icon">🙏</div>
+                <h3>Our Mission</h3>
+                <p>To spread the love of Christ and build a strong community of believers who support and encourage one another in faith, hope, and love.</p>
+            </div>
+            <div class="about-card">
+                <div class="icon">❤️</div>
+                <h3>Our Vision</h3>
+                <p>To be a beacon of light in our community, transforming lives through the power of the Gospel and making disciples of all nations.</p>
+            </div>
+            <div class="about-card">
+                <div class="icon">🤝</div>
+                <h3>Our Values</h3>
+                <p>We believe in faith, love, unity, service, and the power of prayer. We are committed to serving God and our community with excellence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Worship Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Sunday Service</h3>
+                <p>Join us for our main worship service with powerful praise, worship, and the Word of God.</p>
+                <div class="time">⏰ 9:00 AM - 12:00 PM</div>
+            </div>
+            <div class="service-card">
+                <h3>Midweek Service</h3>
+                <p>Midweek Bible study and prayer meeting for spiritual growth and fellowship.</p>
+                <div class="time">⏰ Wednesday 6:00 PM - 8:00 PM</div>
+            </div>
+            <div class="service-card">
+                <h3>Prayer Meeting</h3>
+                <p>Come together in prayer and intercession for our church, community, and nation.</p>
+                <div class="time">⏰ Friday 7:00 PM - 9:00 PM</div>
+            </div>
+            <div class="service-card">
+                <h3>Youth Service</h3>
+                <p>Dynamic worship and teaching designed specifically for our youth and young adults.</p>
+                <div class="time">⏰ Saturday 4:00 PM - 6:00 PM</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pastor Section -->
+    <section class="pastor" id="pastor">
+        <h2 class="section-title">Our Senior Pastor</h2>
+        <div class="pastor-content">
+            <div class="pastor-image">
+                👨‍💼
+            </div>
+            <div class="pastor-info">
+                <h3>Pastor Joseph Montoi</h3>
+                <p class="title">Senior Pastor</p>
+                <p>Pastor Joseph Montoi is a dedicated servant of God with a passion for spreading the Gospel and building strong communities of faith. With years of experience in ministry, he leads our church family with wisdom, compassion, and unwavering commitment to God's word.</p>
+                <p style="margin-top: 1rem;">Under his leadership, Family of Faith Macedonia continues to grow and impact lives in Nkorkorri, Narok, and beyond. His teachings inspire, encourage, and challenge us to live according to God's purpose for our lives.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section class="departments" id="departments">
+        <h2 class="section-title">Church Departments</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; color: var(--text); font-size: 1.1rem;">
+            Our church is organized into various departments, each serving a vital role in our ministry. 
+            We welcome members to join and serve in areas where they feel called. Click "Join Department" to express your interest.
+        </p>
+        <div class="departments-grid">
+            <div class="department-card">
+                <span class="department-icon">🙏</span>
+                <h3>Prayer Department</h3>
+                <p>The Prayer Department is the spiritual backbone of our church. Members intercede for the church, community, and nation, organizing prayer meetings and maintaining a culture of prayer throughout the week.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Prayer Department')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">🎵</span>
+                <h3>Praise and Worship Team</h3>
+                <p>Leading the congregation in worship through music and song. This team creates an atmosphere of praise that ushers in the presence of God during our services.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Praise and Worship Team')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">🎸</span>
+                <h3>Instrumentalists</h3>
+                <p>Talented musicians who play various instruments to enhance our worship experience. From keyboards to guitars, drums to brass instruments, this team provides the musical foundation for our services.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Instrumentalists')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">👔</span>
+                <h3>Church Elders</h3>
+                <p>Spiritual leaders who provide guidance, wisdom, and oversight to the church. Elders assist the pastor in shepherding the congregation and making important decisions for the church.</p>
+                <div class="department-leader">Leader: Board of Elders</div>
+                <button class="btn-join" onclick="joinDepartment('Church Elders')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">🤝</span>
+                <h3>Deacons</h3>
+                <p>Servant leaders who assist in various practical aspects of church ministry, including communion, baptisms, and supporting families in need. They serve with humility and dedication.</p>
+                <div class="department-leader">Leader: Deacon Board</div>
+                <button class="btn-join" onclick="joinDepartment('Deacons')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">👨‍💼</span>
+                <h3>Pastoral Team</h3>
+                <p>Led by Senior Pastor Joseph Montoi, the pastoral team provides spiritual leadership, teaching, counseling, and pastoral care to all members of the congregation.</p>
+                <div class="department-leader">Leader: Pst. Joseph Montoi</div>
+                <button class="btn-join" onclick="joinDepartment('Pastoral Team')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">🚪</span>
+                <h3>Ushering Team</h3>
+                <p>The first point of contact for visitors and members. Ushers welcome people, assist with seating, handle offerings, and ensure services run smoothly. They create a warm and welcoming atmosphere.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Ushering Team')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">🎤</span>
+                <h3>Choir</h3>
+                <p>Our choir ministers through beautiful harmonies and powerful vocals, leading the congregation in worship and performing special songs that glorify God and edify the church.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Choir')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">📚</span>
+                <h3>Sunday School Management</h3>
+                <p>Oversees the spiritual education of children and youth. This department coordinates Sunday school classes, curriculum, teachers, and ensures our young ones receive age-appropriate biblical teaching.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Sunday School Management')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">💼</span>
+                <h3>Church Procurement and Management</h3>
+                <p>Handles the administrative and logistical aspects of church operations. This includes purchasing supplies, managing church resources, maintaining facilities, and ensuring smooth day-to-day operations.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Church Procurement and Management')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">📢</span>
+                <h3>Media and Communications</h3>
+                <p>Manages church communications, social media, website, announcements, and audio-visual equipment during services. This team ensures our message reaches both members and the community.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Media and Communications')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">👥</span>
+                <h3>Youth Ministry</h3>
+                <p>Dedicated to ministering to teenagers and young adults. Organizes youth services, events, Bible studies, and activities that help young people grow in their faith and build strong relationships.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Youth Ministry')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">👶</span>
+                <h3>Children's Ministry</h3>
+                <p>Cares for and teaches children during services. Provides age-appropriate activities, Bible stories, and ensures a safe, fun environment where children can learn about Jesus.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Children\'s Ministry')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">💒</span>
+                <h3>Evangelism and Outreach</h3>
+                <p>Reaches out to the community with the Gospel. Organizes evangelistic events, community service projects, and missions to spread the love of Christ beyond our church walls.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Evangelism and Outreach')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">🤲</span>
+                <h3>Benevolence and Welfare</h3>
+                <p>Provides support and assistance to members and community members in need. Coordinates food assistance, financial aid, and other forms of support to those facing difficulties.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Benevolence and Welfare')">Join Department</button>
+            </div>
+
+            <div class="department-card">
+                <span class="department-icon">🔧</span>
+                <h3>Maintenance and Facilities</h3>
+                <p>Maintains the church building, grounds, and equipment. Ensures our facilities are clean, safe, and well-maintained for all church activities and services.</p>
+                <div class="department-leader">Leader: To be assigned</div>
+                <button class="btn-join" onclick="joinDepartment('Maintenance and Facilities')">Join Department</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media & Livestreaming Section -->
+    <section class="social-media-section" id="livestream">
+        <h2 class="section-title" style="color: var(--white);">Watch Live & Connect With Us</h2>
+        
+        <!-- YouTube Livestreaming -->
+        <div class="livestream-container">
+            <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--accent); font-size: 2rem;">📺 Live Church Services</h3>
+            <div class="livestream-wrapper">
+                <!-- Replace YOUR_YOUTUBE_CHANNEL_ID or VIDEO_ID with actual YouTube channel/video ID -->
+                <iframe 
+                    id="youtubeLiveStream"
+                    src="https://www.youtube.com/embed/live_stream?channel=YOUR_YOUTUBE_CHANNEL_ID&autoplay=0&mute=0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                    title="Family of Faith Macedonia Live Stream">
+                </iframe>
+            </div>
+            <div class="livestream-info">
+                <div class="livestream-status" id="streamStatus">🔴 LIVE NOW</div>
+                <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+                    Join us live every Sunday at 9:00 AM for our worship service
+                </p>
+                <p style="opacity: 0.9; margin-bottom: 1.5rem;">
+                    Can't join us in person? Watch our services live on YouTube or catch up on previous sermons anytime!
+                </p>
+                <a href="https://www.youtube.com/@familyoffaithmacedonia" target="_blank" class="social-link" id="youtubeChannelLink">
+                    📺 Visit Our YouTube Channel
+                </a>
+            </div>
+        </div>
+
+        <!-- Social Media Platforms -->
+        <div>
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--accent); font-size: 1.8rem;">Connect With Us On Social Media</h3>
+            <div class="social-platforms">
+                <div class="social-platform-card platform-facebook">
+                    <div class="social-platform-icon">📘</div>
+                    <h3>Facebook</h3>
+                    <p>Follow us on Facebook for daily updates, event announcements, and community fellowship.</p>
+                    <a href="https://www.facebook.com/familyoffaithmacedonia" target="_blank" class="social-link" id="facebookLink">
+                        Follow on Facebook
+                    </a>
+                </div>
+
+                <div class="social-platform-card platform-instagram">
+                    <div class="social-platform-icon">📷</div>
+                    <h3>Instagram</h3>
+                    <p>See photos and stories from our services, events, and community activities.</p>
+                    <a href="https://www.instagram.com/familyoffaithmacedonia" target="_blank" class="social-link" id="instagramLink">
+                        Follow on Instagram
+                    </a>
+                </div>
+
+                <div class="social-platform-card platform-twitter">
+                    <div class="social-platform-icon">🐦</div>
+                    <h3>Twitter/X</h3>
+                    <p>Get quick updates, inspirational messages, and stay connected with our community.</p>
+                    <a href="https://twitter.com/familyoffaithmacedonia" target="_blank" class="social-link" id="twitterLink">
+                        Follow on Twitter
+                    </a>
+                </div>
+
+                <div class="social-platform-card platform-youtube">
+                    <div class="social-platform-icon">📺</div>
+                    <h3>YouTube</h3>
+                    <p>Watch live services, sermons, worship sessions, and church events on our YouTube channel.</p>
+                    <a href="https://www.youtube.com/@familyoffaithmacedonia" target="_blank" class="social-link" id="youtubeLink">
+                        Subscribe on YouTube
+                    </a>
+                </div>
+
+                <div class="social-platform-card platform-whatsapp">
+                    <div class="social-platform-icon">💬</div>
+                    <h3>WhatsApp</h3>
+                    <p>Join our WhatsApp group for prayer requests, announcements, and community support.</p>
+                    <a href="https://wa.me/254700000000" target="_blank" class="social-link" id="whatsappLink">
+                        Join WhatsApp Group
+                    </a>
+                </div>
+
+                <div class="social-platform-card platform-email">
+                    <div class="social-platform-icon">📧</div>
+                    <h3>Email Newsletter</h3>
+                    <p>Subscribe to our newsletter for weekly updates, devotionals, and church news.</p>
+                    <a href="mailto:info@familyoffaithmacedonia.org?subject=Newsletter Subscription" class="social-link" id="emailLink">
+                        Subscribe to Newsletter
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Media Feed -->
+        <div class="social-feed">
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--accent);">Recent Updates</h3>
+            <div class="social-tabs">
+                <button class="social-tab active" data-feed="youtube" onclick="switchSocialFeed('youtube')">📺 YouTube</button>
+                <button class="social-tab" data-feed="facebook" onclick="switchSocialFeed('facebook')">📘 Facebook</button>
+                <button class="social-tab" data-feed="instagram" onclick="switchSocialFeed('instagram')">📷 Instagram</button>
+            </div>
+            <div class="social-feed-content" id="socialFeedContent">
+                <div class="embed-placeholder">
+                    <iframe 
+                        width="100%" 
+                        height="400" 
+                        src="https://www.youtube.com/embed?listType=playlist&list=YOUR_PLAYLIST_ID" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title" style="color: var(--white);">Contact Us</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <div class="contact-item">
+                    <div class="icon">📍</div>
+                    <div>
+                        <strong>Location</strong><br>
+                        Nkorkorri, Narok<br>
+                        Kenya
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📞</div>
+                    <div>
+                        <strong>Phone</strong><br>
+                        Contact us for more information
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">✉️</div>
+                    <div>
+                        <strong>Email</strong><br>
+                        info@familyoffaithmacedonia.org
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">⏰</div>
+                    <div>
+                        <strong>Office Hours</strong><br>
+                        Monday - Friday: 9:00 AM - 5:00 PM
+                    </div>
+                </div>
+            </div>
+            <div class="map-container">
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: var(--accent);">📍 Find Us</h3>
+                    <p>We are located in Nkorkorri, Narok County, Kenya</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.9;">
+                        Visit us for worship services and fellowship. All are welcome!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Database Dashboard -->
+    <section class="admin-dashboard" id="adminDashboard">
+        <div class="admin-header">
+            <h2 style="color: var(--primary); margin-bottom: 1rem;">🔧 Church Database Management</h2>
+            <p style="color: var(--text);">Tech Review & Maintenance Portal - Data Integrity & Management</p>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="overview">📊 Overview</button>
+            <button class="admin-tab" data-tab="members">👥 Members Database</button>
+            <button class="admin-tab" data-tab="departments">🏢 Departments</button>
+            <button class="admin-tab" data-tab="integrity">✅ Data Integrity</button>
+            <button class="admin-tab" data-tab="backup">💾 Backup & Restore</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div class="admin-content active" id="overviewTab">
+            <div class="stats-grid" id="statsGrid"></div>
+            <div class="data-table-container">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Recent Registrations</h3>
+                <div id="recentRegistrations"></div>
+            </div>
+        </div>
+
+        <!-- Members Database Tab -->
+        <div class="admin-content" id="membersTab">
+            <div class="data-table-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="color: var(--primary);">Members Database</h3>
+                    <button class="btn-action btn-export" onclick="exportMembersData()">📥 Export Data</button>
+                </div>
+                <input type="text" class="search-box" id="memberSearch" placeholder="🔍 Search members by name, email, phone, or member ID..." onkeyup="searchMembers()">
+                <div id="membersTable"></div>
+            </div>
+        </div>
+
+        <!-- Departments Tab -->
+        <div class="admin-content" id="departmentsTab">
+            <div class="data-table-container">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Department Applications</h3>
+                <div id="departmentsTable"></div>
+            </div>
+        </div>
+
+        <!-- Data Integrity Tab -->
+        <div class="admin-content" id="integrityTab">
+            <div class="integrity-check">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Data Integrity Checks</h3>
+                <button class="btn-action btn-export" onclick="runIntegrityChecks()" style="margin-bottom: 1rem;">🔍 Run Integrity Checks</button>
+                <div id="integrityResults"></div>
+            </div>
+        </div>
+
+        <!-- Backup & Restore Tab -->
+        <div class="admin-content" id="backupTab">
+            <div class="backup-section">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Database Backup & Restore</h3>
+                <div class="alert info">
+                    <strong>⚠️ Important:</strong> Regularly backup your church database to prevent data loss. 
+                    Backups include all member data, department applications, and system settings.
+                </div>
+                <div class="btn-group">
+                    <button class="btn-action btn-export" onclick="createBackup()">💾 Create Backup</button>
+                    <label for="restoreFile" class="file-label">📂 Restore from Backup</label>
+                    <input type="file" id="restoreFile" class="file-input" accept=".json" onchange="restoreBackup(event)">
+                    <button class="btn-action" style="background: var(--danger); color: var(--white);" onclick="clearAllData()">🗑️ Clear All Data (Danger)</button>
+                </div>
+                <div id="backupStatus" style="margin-top: 1rem;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Dashboard Section -->
+    <section class="dashboard" id="memberDashboard">
+        <h2 class="section-title">Member Dashboard</h2>
+        <div class="member-card">
+            <div class="member-header">
+                <div>
+                    <h3 id="dashboardName">Welcome!</h3>
+                    <span class="member-badge">Official Member</span>
+                </div>
+            </div>
+            <div class="member-info" id="memberInfo">
+                <!-- Member info will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Registration Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary);">Member Portal</h2>
+            
+            <div class="form-tabs">
+                <button class="form-tab active" data-tab="login">Login</button>
+                <button class="form-tab" data-tab="register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="form-section active" id="loginSection">
+                <div id="loginMessage"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address *</label>
+                        <input type="email" id="loginEmail" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password *</label>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="form-section" id="registerSection">
+                <div id="registerMessage"></div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" required placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" required placeholder="Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required placeholder="john.doe@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="+254 700 000 000">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" required placeholder="Minimum 6 characters" minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" required placeholder="Re-enter your password">
+                    </div>
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth *</label>
+                        <input type="date" id="dateOfBirth" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <input type="text" id="address" required placeholder="Street, Area">
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City/Town *</label>
+                        <input type="text" id="city" required placeholder="Narok">
+                    </div>
+                    <div class="form-group">
+                        <label for="maritalStatus">Marital Status *</label>
+                        <select id="maritalStatus" required>
+                            <option value="">Select Status</option>
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Divorced">Divorced</option>
+                            <option value="Widowed">Widowed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="occupation">Occupation</label>
+                        <input type="text" id="occupation" placeholder="Your profession">
+                    </div>
+                    <div class="form-group">
+                        <label for="ministryInterest">Ministry Interest</label>
+                        <select id="ministryInterest">
+                            <option value="">Select Ministry (Optional)</option>
+                            <option value="Worship">Worship</option>
+                            <option value="Youth">Youth</option>
+                            <option value="Children">Children</option>
+                            <option value="Evangelism">Evangelism</option>
+                            <option value="Prayer">Prayer</option>
+                            <option value="Media">Media</option>
+                            <option value="Ushering">Ushering</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="howDidYouHear">How did you hear about us? *</label>
+                        <select id="howDidYouHear" required>
+                            <option value="">Select Option</option>
+                            <option value="Friend/Family">Friend/Family</option>
+                            <option value="Social Media">Social Media</option>
+                            <option value="Website">Website</option>
+                            <option value="Invitation">Invitation</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="additionalInfo">Additional Information</label>
+                        <textarea id="additionalInfo" placeholder="Any additional information you'd like to share..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Register as Member</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>Family of Faith Macedonia</h3>
+            <p>Nkorkorri, Narok, Kenya</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Senior Pastor: Pst. Joseph Montoi</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/familyoffaithmacedonia" target="_blank" aria-label="Facebook" title="Follow us on Facebook">📘</a>
+                <a href="https://twitter.com/familyoffaithmacedonia" target="_blank" aria-label="Twitter" title="Follow us on Twitter">🐦</a>
+                <a href="https://www.instagram.com/familyoffaithmacedonia" target="_blank" aria-label="Instagram" title="Follow us on Instagram">📷</a>
+                <a href="https://www.youtube.com/@familyoffaithmacedonia" target="_blank" aria-label="YouTube" title="Subscribe on YouTube">📺</a>
+                <a href="https://wa.me/254700000000" target="_blank" aria-label="WhatsApp" title="Join WhatsApp Group">💬</a>
+            </div>
+            <p style="margin-top: 1.5rem; opacity: 0.7; font-size: 0.9rem;">
+                &copy; 2025 Family of Faith Macedonia Church. All rights reserved.
+            </p>
+            <p style="margin-top: 0.5rem; opacity: 0.7; font-size: 0.85rem;">
+                "For where two or three gather in my name, there am I with them." - Matthew 18:20
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        ↑
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to Top Button
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Intersection Observer for Fade-in Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.about-card, .service-card, .pastor-content > div').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add active class to current section in navigation
+        const sections = document.querySelectorAll('section[id]');
+        const navLinksAll = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinksAll.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ========== AUTHENTICATION SYSTEM ==========
+        
+        // Initialize members storage
+        if (!localStorage.getItem('churchMembers')) {
+            localStorage.setItem('churchMembers', JSON.stringify([]));
+        }
+
+        if (!localStorage.getItem('currentUser')) {
+            localStorage.setItem('currentUser', JSON.stringify(null));
+        }
+
+        // Get stored data
+        const getMembers = () => JSON.parse(localStorage.getItem('churchMembers')) || [];
+        const getCurrentUser = () => JSON.parse(localStorage.getItem('currentUser'));
+        const saveMembers = (members) => localStorage.setItem('churchMembers', JSON.stringify(members));
+        const setCurrentUser = (user) => localStorage.setItem('currentUser', JSON.stringify(user));
+
+        // Modal Controls
+        const authModal = document.getElementById('authModal');
+        const closeModal = document.getElementById('closeModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const authNav = document.getElementById('authNav');
+        const userNav = document.getElementById('userNav');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        const dashboardBtn = document.getElementById('dashboardBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Form Tabs
+        const formTabs = document.querySelectorAll('.form-tab');
+        const formSections = document.querySelectorAll('.form-section');
+
+        formTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.getAttribute('data-tab');
+                
+                formTabs.forEach(t => t.classList.remove('active'));
+                formSections.forEach(s => s.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(`${targetTab}Section`).classList.add('active');
+            });
+        });
+
+        // Open Modal
+        loginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            authModal.classList.add('active');
+            document.getElementById('loginSection').classList.add('active');
+            document.getElementById('registerSection').classList.remove('active');
+            formTabs[0].classList.add('active');
+            formTabs[1].classList.remove('active');
+        });
+
+        registerBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            authModal.classList.add('active');
+            document.getElementById('registerSection').classList.add('active');
+            document.getElementById('loginSection').classList.remove('active');
+            formTabs[1].classList.add('active');
+            formTabs[0].classList.remove('active');
+        });
+
+        // Close Modal
+        closeModal.addEventListener('click', () => {
+            authModal.classList.remove('active');
+        });
+
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                authModal.classList.remove('active');
+            }
+        });
+
+        // Registration Form
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const messageDiv = document.getElementById('registerMessage');
+            
+            // Get form values
+            const formData = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim().toLowerCase(),
+                phone: document.getElementById('phone').value.trim(),
+                password: document.getElementById('password').value,
+                confirmPassword: document.getElementById('confirmPassword').value,
+                dateOfBirth: document.getElementById('dateOfBirth').value,
+                gender: document.getElementById('gender').value,
+                address: document.getElementById('address').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                maritalStatus: document.getElementById('maritalStatus').value,
+                occupation: document.getElementById('occupation').value.trim(),
+                ministryInterest: document.getElementById('ministryInterest').value,
+                howDidYouHear: document.getElementById('howDidYouHear').value,
+                additionalInfo: document.getElementById('additionalInfo').value.trim(),
+                registrationDate: new Date().toISOString(),
+                memberId: 'MEM' + Date.now().toString().slice(-8)
+            };
+
+            // Validation
+            if (formData.password !== formData.confirmPassword) {
+                showMessage(messageDiv, 'Passwords do not match!', 'error');
+                return;
+            }
+
+            if (formData.password.length < 6) {
+                showMessage(messageDiv, 'Password must be at least 6 characters!', 'error');
+                return;
+            }
+
+            // Check if email already exists
+            const members = getMembers();
+            if (members.find(m => m.email === formData.email)) {
+                showMessage(messageDiv, 'Email already registered! Please login instead.', 'error');
+                return;
+            }
+
+            // Remove confirmPassword before saving
+            delete formData.confirmPassword;
+
+            // Add member
+            members.push(formData);
+            saveMembers(members);
+
+            showMessage(messageDiv, 'Registration successful! You are now an official member. Please login.', 'success');
+            
+            // Clear form
+            document.getElementById('registerForm').reset();
+            
+            // Switch to login after 2 seconds
+            setTimeout(() => {
+                formTabs[0].click();
+                document.getElementById('loginEmail').value = formData.email;
+            }, 2000);
+        });
+
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const messageDiv = document.getElementById('loginMessage');
+            
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            const members = getMembers();
+            const member = members.find(m => m.email === email && m.password === password);
+
+            if (member) {
+                // Remove password from user object before storing
+                const { password: _, ...userData } = member;
+                setCurrentUser(userData);
+                
+                showMessage(messageDiv, 'Login successful! Welcome back!', 'success');
+                
+                setTimeout(() => {
+                    authModal.classList.remove('active');
+                    updateUI();
+                    document.getElementById('loginForm').reset();
+                }, 1500);
+            } else {
+                showMessage(messageDiv, 'Invalid email or password!', 'error');
+            }
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            setCurrentUser(null);
+            updateUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Dashboard Button
+        dashboardBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('memberDashboard').scrollIntoView({ behavior: 'smooth' });
+            navLinks.classList.remove('active');
+        });
+
+        // Show Message Function
+        function showMessage(container, message, type) {
+            container.innerHTML = `<div class="message ${type}">${message}</div>`;
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Update UI based on login status
+        function updateUI() {
+            const currentUser = getCurrentUser();
+            
+            if (currentUser) {
+                authNav.style.display = 'none';
+                userNav.style.display = 'flex';
+                userNameDisplay.textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+                updateDashboard(currentUser);
+            } else {
+                authNav.style.display = 'flex';
+                userNav.style.display = 'none';
+            }
+        }
+
+        // Update Dashboard
+        function updateDashboard(user) {
+            const dashboard = document.getElementById('memberDashboard');
+            dashboard.classList.add('active');
+            
+            document.getElementById('dashboardName').textContent = `Welcome, ${user.firstName}!`;
+            
+            const memberInfo = document.getElementById('memberInfo');
+            memberInfo.innerHTML = `
+                <div class="info-item">
+                    <label>Member ID</label>
+                    <div class="value">${user.memberId}</div>
+                </div>
+                <div class="info-item">
+                    <label>Full Name</label>
+                    <div class="value">${user.firstName} ${user.lastName}</div>
+                </div>
+                <div class="info-item">
+                    <label>Email</label>
+                    <div class="value">${user.email}</div>
+                </div>
+                <div class="info-item">
+                    <label>Phone</label>
+                    <div class="value">${user.phone}</div>
+                </div>
+                <div class="info-item">
+                    <label>Date of Birth</label>
+                    <div class="value">${new Date(user.dateOfBirth).toLocaleDateString()}</div>
+                </div>
+                <div class="info-item">
+                    <label>Gender</label>
+                    <div class="value">${user.gender}</div>
+                </div>
+                <div class="info-item">
+                    <label>Address</label>
+                    <div class="value">${user.address}</div>
+                </div>
+                <div class="info-item">
+                    <label>City</label>
+                    <div class="value">${user.city}</div>
+                </div>
+                <div class="info-item">
+                    <label>Marital Status</label>
+                    <div class="value">${user.maritalStatus}</div>
+                </div>
+                ${user.occupation ? `
+                <div class="info-item">
+                    <label>Occupation</label>
+                    <div class="value">${user.occupation}</div>
+                </div>
+                ` : ''}
+                ${user.ministryInterest ? `
+                <div class="info-item">
+                    <label>Ministry Interest</label>
+                    <div class="value">${user.ministryInterest}</div>
+                </div>
+                ` : ''}
+                <div class="info-item">
+                    <label>Member Since</label>
+                    <div class="value">${new Date(user.registrationDate).toLocaleDateString()}</div>
+                </div>
+                ${user.departments && user.departments.length > 0 ? `
+                <div class="info-item" style="grid-column: 1 / -1;">
+                    <label>My Departments</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+                        ${user.departments.map(dept => `<span class="member-badge">${dept}</span>`).join('')}
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">You have expressed interest in these departments. Department leaders will contact you soon!</p>
+                </div>
+                ` : ''}
+            `;
+        }
+
+        // Department Joining Function
+        function joinDepartment(departmentName) {
+            const currentUser = getCurrentUser();
+            
+            if (!currentUser) {
+                alert('Please login or register first to join a department.');
+                loginBtn.click();
+                return;
+            }
+
+            // Get department applications
+            let departmentApplications = JSON.parse(localStorage.getItem('departmentApplications')) || {};
+            
+            if (!departmentApplications[departmentName]) {
+                departmentApplications[departmentName] = [];
+            }
+
+            // Check if already applied
+            const alreadyApplied = departmentApplications[departmentName].find(
+                app => app.memberId === currentUser.memberId
+            );
+
+            if (alreadyApplied) {
+                alert(`You have already expressed interest in joining ${departmentName}. The department leader will contact you soon!`);
+                return;
+            }
+
+            // Add application
+            const application = {
+                memberId: currentUser.memberId,
+                memberName: `${currentUser.firstName} ${currentUser.lastName}`,
+                memberEmail: currentUser.email,
+                memberPhone: currentUser.phone,
+                department: departmentName,
+                applicationDate: new Date().toISOString(),
+                status: 'Pending'
+            };
+
+            departmentApplications[departmentName].push(application);
+            localStorage.setItem('departmentApplications', JSON.stringify(departmentApplications));
+
+            // Update member's department interest
+            const members = getMembers();
+            const memberIndex = members.findIndex(m => m.memberId === currentUser.memberId);
+            if (memberIndex !== -1) {
+                if (!members[memberIndex].departments) {
+                    members[memberIndex].departments = [];
+                }
+                if (!members[memberIndex].departments.includes(departmentName)) {
+                    members[memberIndex].departments.push(departmentName);
+                }
+                saveMembers(members);
+                
+                // Update current user
+                const updatedUser = { ...currentUser, departments: members[memberIndex].departments };
+                setCurrentUser(updatedUser);
+            }
+
+            alert(`Thank you for your interest in joining ${departmentName}! Your application has been submitted. The department leader will contact you soon.`);
+        }
+
+        // ========== DATABASE MANAGEMENT SYSTEM ==========
+        
+        // Admin Dashboard Button
+        const adminBtn = document.getElementById('adminBtn');
+        if (adminBtn) {
+            adminBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('adminDashboard').scrollIntoView({ behavior: 'smooth' });
+                navLinks.classList.remove('active');
+                loadAdminDashboard();
+            });
+        }
+
+        // Admin Tab Switching
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.getAttribute('data-tab');
+                
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(`${targetTab}Tab`).classList.add('active');
+                
+                // Load tab-specific data
+                if (targetTab === 'overview') loadOverview();
+                else if (targetTab === 'members') loadMembersTable();
+                else if (targetTab === 'departments') loadDepartmentsTable();
+            });
+        });
+
+        // Load Admin Dashboard
+        function loadAdminDashboard() {
+            loadOverview();
+        }
+
+        // Load Overview Statistics
+        function loadOverview() {
+            const members = getMembers();
+            const applications = JSON.parse(localStorage.getItem('departmentApplications')) || {};
+            
+            // Calculate statistics
+            const totalMembers = members.length;
+            const totalDepartments = Object.keys(applications).length;
+            const totalApplications = Object.values(applications).reduce((sum, arr) => sum + arr.length, 0);
+            const recentMembers = members.slice(-5).reverse();
+            
+            // Display stats
+            const statsGrid = document.getElementById('statsGrid');
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <div class="number">${totalMembers}</div>
+                    <div class="label">Total Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">${totalDepartments}</div>
+                    <div class="label">Active Departments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">${totalApplications}</div>
+                    <div class="label">Department Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">${members.filter(m => m.departments && m.departments.length > 0).length}</div>
+                    <div class="label">Members in Departments</div>
+                </div>
+            `;
+            
+            // Display recent registrations
+            const recentRegistrations = document.getElementById('recentRegistrations');
+            if (recentMembers.length > 0) {
+                let tableHTML = `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Member ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                recentMembers.forEach(member => {
+                    tableHTML += `
+                        <tr>
+                            <td>${member.memberId}</td>
+                            <td>${member.firstName} ${member.lastName}</td>
+                            <td>${member.email}</td>
+                            <td>${member.phone}</td>
+                            <td>${new Date(member.registrationDate).toLocaleDateString()}</td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += `</tbody></table>`;
+                recentRegistrations.innerHTML = tableHTML;
+            } else {
+                recentRegistrations.innerHTML = '<p style="text-align: center; padding: 2rem; color: #666;">No members registered yet.</p>';
+            }
+        }
+
+        // Load Members Table
+        function loadMembersTable(filteredMembers = null) {
+            const members = filteredMembers || getMembers();
+            const membersTable = document.getElementById('membersTable');
+            
+            if (members.length === 0) {
+                membersTable.innerHTML = '<p style="text-align: center; padding: 2rem; color: #666;">No members in database.</p>';
+                return;
+            }
+            
+            let tableHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Departments</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            members.forEach(member => {
+                const departments = member.departments ? member.departments.join(', ') : 'None';
+                tableHTML += `
+                    <tr>
+                        <td>${member.memberId}</td>
+                        <td>${member.firstName} ${member.lastName}</td>
+                        <td>${member.email}</td>
+                        <td>${member.phone}</td>
+                        <td>${member.city}</td>
+                        <td>${departments}</td>
+                        <td>${new Date(member.registrationDate).toLocaleDateString()}</td>
+                        <td>
+                            <button class="btn-action btn-view" onclick="viewMemberDetails('${member.memberId}')">View</button>
+                            <button class="btn-action btn-delete" onclick="deleteMember('${member.memberId}')">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += `</tbody></table>`;
+            membersTable.innerHTML = tableHTML;
+        }
+
+        // Search Members
+        function searchMembers() {
+            const searchTerm = document.getElementById('memberSearch').value.toLowerCase();
+            const members = getMembers();
+            
+            if (!searchTerm) {
+                loadMembersTable();
+                return;
+            }
+            
+            const filtered = members.filter(member => 
+                member.memberId.toLowerCase().includes(searchTerm) ||
+                member.firstName.toLowerCase().includes(searchTerm) ||
+                member.lastName.toLowerCase().includes(searchTerm) ||
+                member.email.toLowerCase().includes(searchTerm) ||
+                member.phone.includes(searchTerm)
+            );
+            
+            loadMembersTable(filtered);
+        }
+
+        // View Member Details
+        function viewMemberDetails(memberId) {
+            const members = getMembers();
+            const member = members.find(m => m.memberId === memberId);
+            
+            if (member) {
+                const details = Object.entries(member)
+                    .filter(([key]) => key !== 'password')
+                    .map(([key, value]) => `<strong>${key}:</strong> ${value}`)
+                    .join('<br>');
+                
+                alert(`Member Details:\n\n${details.replace(/<br>/g, '\n').replace(/<strong>|<\/strong>/g, '')}`);
+            }
+        }
+
+        // Delete Member
+        function deleteMember(memberId) {
+            if (!confirm('Are you sure you want to delete this member? This action cannot be undone.')) {
+                return;
+            }
+            
+            const members = getMembers();
+            const filtered = members.filter(m => m.memberId !== memberId);
+            saveMembers(filtered);
+            
+            // Remove from current user if applicable
+            const currentUser = getCurrentUser();
+            if (currentUser && currentUser.memberId === memberId) {
+                setCurrentUser(null);
+                updateUI();
+            }
+            
+            loadMembersTable();
+            alert('Member deleted successfully.');
+        }
+
+        // Load Departments Table
+        function loadDepartmentsTable() {
+            const applications = JSON.parse(localStorage.getItem('departmentApplications')) || {};
+            const departmentsTable = document.getElementById('departmentsTable');
+            
+            if (Object.keys(applications).length === 0) {
+                departmentsTable.innerHTML = '<p style="text-align: center; padding: 2rem; color: #666;">No department applications yet.</p>';
+                return;
+            }
+            
+            let tableHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th>Member Name</th>
+                            <th>Member ID</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Application Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            Object.entries(applications).forEach(([dept, apps]) => {
+                apps.forEach(app => {
+                    tableHTML += `
+                        <tr>
+                            <td>${dept}</td>
+                            <td>${app.memberName}</td>
+                            <td>${app.memberId}</td>
+                            <td>${app.memberEmail}</td>
+                            <td>${app.memberPhone}</td>
+                            <td>${new Date(app.applicationDate).toLocaleDateString()}</td>
+                            <td><span style="padding: 0.25rem 0.5rem; background: #d4edda; color: #155724; border-radius: 4px;">${app.status}</span></td>
+                        </tr>
+                    `;
+                });
+            });
+            
+            tableHTML += `</tbody></table>`;
+            departmentsTable.innerHTML = tableHTML;
+        }
+
+        // Data Integrity Checks
+        function runIntegrityChecks() {
+            const members = getMembers();
+            const applications = JSON.parse(localStorage.getItem('departmentApplications')) || {};
+            const results = [];
+            
+            // Check 1: Duplicate emails
+            const emails = members.map(m => m.email.toLowerCase());
+            const duplicateEmails = emails.filter((email, index) => emails.indexOf(email) !== index);
+            if (duplicateEmails.length > 0) {
+                results.push({
+                    type: 'error',
+                    message: `Found ${duplicateEmails.length} duplicate email(s): ${[...new Set(duplicateEmails)].join(', ')}`
+                });
+            } else {
+                results.push({
+                    type: 'success',
+                    message: 'No duplicate emails found. ✓'
+                });
+            }
+            
+            // Check 2: Missing required fields
+            const missingFields = [];
+            members.forEach(member => {
+                const required = ['firstName', 'lastName', 'email', 'phone', 'memberId', 'registrationDate'];
+                const missing = required.filter(field => !member[field]);
+                if (missing.length > 0) {
+                    missingFields.push(`${member.memberId}: ${missing.join(', ')}`);
+                }
+            });
+            if (missingFields.length > 0) {
+                results.push({
+                    type: 'error',
+                    message: `Found ${missingFields.length} member(s) with missing required fields`
+                });
+            } else {
+                results.push({
+                    type: 'success',
+                    message: 'All members have required fields. ✓'
+                });
+            }
+            
+            // Check 3: Invalid email formats
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const invalidEmails = members.filter(m => !emailRegex.test(m.email));
+            if (invalidEmails.length > 0) {
+                results.push({
+                    type: 'warning',
+                    message: `Found ${invalidEmails.length} member(s) with invalid email format`
+                });
+            } else {
+                results.push({
+                    type: 'success',
+                    message: 'All email formats are valid. ✓'
+                });
+            }
+            
+            // Check 4: Orphaned department applications
+            const memberIds = new Set(members.map(m => m.memberId));
+            let orphanedCount = 0;
+            Object.values(applications).forEach(apps => {
+                apps.forEach(app => {
+                    if (!memberIds.has(app.memberId)) {
+                        orphanedCount++;
+                    }
+                });
+            });
+            if (orphanedCount > 0) {
+                results.push({
+                    type: 'warning',
+                    message: `Found ${orphanedCount} orphaned department application(s) (member no longer exists)`
+                });
+            } else {
+                results.push({
+                    type: 'success',
+                    message: 'All department applications are linked to existing members. ✓'
+                });
+            }
+            
+            // Check 5: Data consistency
+            const consistent = members.every(m => {
+                if (m.departments) {
+                    return m.departments.every(dept => applications[dept] && 
+                        applications[dept].some(app => app.memberId === m.memberId));
+                }
+                return true;
+            });
+            if (!consistent) {
+                results.push({
+                    type: 'warning',
+                    message: 'Some member department records may be inconsistent'
+                });
+            } else {
+                results.push({
+                    type: 'success',
+                    message: 'Department data is consistent.
+                });
+            } ✓'
+            
+            // Display results
+            const integrityResults = document.getElementById('integrityResults');
+            integrityResults.innerHTML = results.map(result => `
+                <div class="integrity-item ${result.type}">
+                    <span>${result.message}</span>
+                </div>
+            `).join('');
+        }
+
+        // Export Members Data
+        function exportMembersData() {
+            const members = getMembers();
+            const applications = JSON.parse(localStorage.getItem('departmentApplications')) || {};
+            
+            const data = {
+                exportDate: new Date().toISOString(),
+                version: '1.0',
+                members: members.map(m => {
+                    const { password, ...memberData } = m;
+                    return memberData;
+                }),
+                departmentApplications: applications
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `church-database-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert('Database exported successfully!');
+        }
+
+        // Create Backup
+        function createBackup() {
+            exportMembersData();
+            document.getElementById('backupStatus').innerHTML = 
+                '<div class="alert success">Backup created successfully! File downloaded to your device.</div>';
+        }
+
+        // Restore Backup
+        function restoreBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (!confirm('⚠️ WARNING: This will replace all current data. Are you sure you want to continue?')) {
+                event.target.value = '';
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (data.members) {
+                        // Restore members (add passwords back if needed)
+                        const existingMembers = getMembers();
+                        const memberMap = new Map(existingMembers.map(m => [m.memberId, m]));
+                        
+                        const restoredMembers = data.members.map(m => {
+                            const existing = memberMap.get(m.memberId);
+                            return existing ? { ...m, password: existing.password } : { ...m, password: 'restored' };
+                        });
+                        
+                        saveMembers(restoredMembers);
+                    }
+                    
+                    if (data.departmentApplications) {
+                        localStorage.setItem('departmentApplications', JSON.stringify(data.departmentApplications));
+                    }
+                    
+                    document.getElementById('backupStatus').innerHTML = 
+                        '<div class="alert success">Database restored successfully! Page will reload.</div>';
+                    
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2000);
+                } catch (error) {
+                    document.getElementById('backupStatus').innerHTML = 
+                        '<div class="alert error">Error restoring backup: Invalid file format.</div>';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Clear All Data (Dangerous)
+        function clearAllData() {
+            if (!confirm('⚠️ DANGER: This will delete ALL church data including members and applications. This cannot be undone!')) {
+                return;
+            }
+            
+            if (!confirm('Are you ABSOLUTELY SURE? Type "DELETE ALL" to confirm.')) {
+                return;
+            }
+            
+            localStorage.removeItem('churchMembers');
+            localStorage.removeItem('departmentApplications');
+            localStorage.removeItem('currentUser');
+            
+            alert('All data has been cleared. Page will reload.');
+            location.reload();
+        }
+
+        // ========== SOCIAL MEDIA & LIVESTREAMING FUNCTIONS ==========
+        
+        // Social Media Configuration
+        // Update these with your actual social media links and IDs
+        const socialMediaConfig = {
+            youtube: {
+                channelId: 'YOUR_YOUTUBE_CHANNEL_ID', // Replace with your YouTube Channel ID
+                channelUrl: 'https://www.youtube.com/@familyoffaithmacedonia',
+                playlistId: 'YOUR_PLAYLIST_ID' // Replace with your YouTube Playlist ID
+            },
+            facebook: {
+                pageUrl: 'https://www.facebook.com/familyoffaithmacedonia',
+                pageId: 'YOUR_FACEBOOK_PAGE_ID' // Replace with your Facebook Page ID
+            },
+            instagram: {
+                username: 'familyoffaithmacedonia',
+                url: 'https://www.instagram.com/familyoffaithmacedonia'
+            },
+            twitter: {
+                username: 'familyoffaithmacedonia',
+                url: 'https://twitter.com/familyoffaithmacedonia'
+            },
+            whatsapp: {
+                number: '254700000000', // Replace with actual WhatsApp number
+                url: 'https://wa.me/254700000000'
+            }
+        };
+
+        // Update YouTube livestream embed
+        function updateYouTubeStream() {
+            const streamIframe = document.getElementById('youtubeLiveStream');
+            if (streamIframe && socialMediaConfig.youtube.channelId !== 'YOUR_YOUTUBE_CHANNEL_ID') {
+                streamIframe.src = `https://www.youtube.com/embed/live_stream?channel=${socialMediaConfig.youtube.channelId}&autoplay=0&mute=0`;
+            }
+        }
+
+        // Switch Social Feed
+        function switchSocialFeed(platform) {
+            const tabs = document.querySelectorAll('.social-tab');
+            const feedContent = document.getElementById('socialFeedContent');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            document.querySelector(`[data-feed="${platform}"]`).classList.add('active');
+            
+            switch(platform) {
+                case 'youtube':
+                    feedContent.innerHTML = `
+                        <div class="embed-placeholder">
+                            <iframe 
+                                width="100%" 
+                                height="400" 
+                                src="https://www.youtube.com/embed?listType=playlist&list=${socialMediaConfig.youtube.playlistId}" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                            <p style="margin-top: 1rem; color: var(--white);">
+                                Watch our latest sermons and church events on YouTube
+                            </p>
+                        </div>
+                    `;
+                    break;
+                case 'facebook':
+                    feedContent.innerHTML = `
+                        <div class="embed-placeholder">
+                            <iframe 
+                                src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(socialMediaConfig.facebook.pageUrl)}&tabs=timeline&width=500&height=400&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId" 
+                                width="100%" 
+                                height="400" 
+                                style="border:none;overflow:hidden" 
+                                scrolling="no" 
+                                frameborder="0" 
+                                allowfullscreen="true">
+                            </iframe>
+                        </div>
+                    `;
+                    break;
+                case 'instagram':
+                    feedContent.innerHTML = `
+                        <div class="embed-placeholder">
+                            <p style="color: var(--white); font-size: 1.2rem; margin-bottom: 1rem;">
+                                Follow us on Instagram: <a href="${socialMediaConfig.instagram.url}" target="_blank" style="color: var(--accent);">@${socialMediaConfig.instagram.username}</a>
+                            </p>
+                            <p style="color: var(--white); opacity: 0.9;">
+                                Visit our Instagram profile to see photos and stories from our services and events.
+                            </p>
+                            <a href="${socialMediaConfig.instagram.url}" target="_blank" class="social-link" style="margin-top: 1.5rem; display: inline-block;">
+                                View Instagram Profile
+                            </a>
+                        </div>
+                    `;
+                    break;
+            }
+        }
+
+        // Check Livestream Status (simplified - in production, use YouTube API)
+        function checkLivestreamStatus() {
+            const statusElement = document.getElementById('streamStatus');
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sunday
+            const hour = now.getHours();
+            
+            // Check if it's Sunday between 9 AM and 12 PM (typical service time)
+            if (day === 0 && hour >= 9 && hour < 12) {
+                statusElement.textContent = '🔴 LIVE NOW';
+                statusElement.classList.add('live');
+            } else {
+                statusElement.textContent = '⏸️ Service Not Live';
+                statusElement.classList.remove('live');
+            }
+        }
+
+        // Update Social Media Links
+        function updateSocialLinks() {
+            // YouTube
+            const youtubeLinks = document.querySelectorAll('#youtubeChannelLink, #youtubeLink');
+            youtubeLinks.forEach(link => {
+                if (link) link.href = socialMediaConfig.youtube.channelUrl;
+            });
+            
+            // Facebook
+            const facebookLink = document.getElementById('facebookLink');
+            if (facebookLink) facebookLink.href = socialMediaConfig.facebook.pageUrl;
+            
+            // Instagram
+            const instagramLink = document.getElementById('instagramLink');
+            if (instagramLink) instagramLink.href = socialMediaConfig.instagram.url;
+            
+            // Twitter
+            const twitterLink = document.getElementById('twitterLink');
+            if (twitterLink) twitterLink.href = socialMediaConfig.twitter.url;
+            
+            // WhatsApp
+            const whatsappLink = document.getElementById('whatsappLink');
+            if (whatsappLink) whatsappLink.href = socialMediaConfig.whatsapp.url;
+        }
+
+        // Initialize Social Media on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSocialLinks();
+            updateYouTubeStream();
+            checkLivestreamStatus();
+            
+            // Check livestream status every minute
+            setInterval(checkLivestreamStatus, 60000);
+        });
+
+        // Check login status on page load
+        updateUI();
+    </script>
+</body>
+</html>
